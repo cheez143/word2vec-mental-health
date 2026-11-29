@@ -49,6 +49,7 @@ python src/analyze_model.py    # prints similarity results, saves plots -> resul
 ## Data
 
 This project uses the [Mental Health Corpus](https://www.kaggle.com/datasets/reihanenamdari/mental-health-corpus) by Reihan Enamdari on Kaggle (user-generated texts about anxiety, depression and other mental health topics). The dataset is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). It was modified in this project by cleaning and preprocessing (see `src/train_model.py`): missing values and duplicates removed, lowercasing, lemmatization, stopword removal. **The dataset is not included in this repository**; it is downloaded from Kaggle when you run the training script.
+
 ## Limitations and ethical note
 
 - The corpus consists of texts written by people discussing mental health online. Embeddings reflect the language and biases of this data and of the forum communities it comes from.
@@ -56,9 +57,10 @@ This project uses the [Mental Health Corpus](https://www.kaggle.com/datasets/rei
 
 ## Acknowledgements
 
-- Dataset: Reihan Enamdari, *Mental Health Corpus* (Kaggle)
+- Dataset: Reihan Enamdari, [*Mental Health Corpus*](https://www.kaggle.com/datasets/reihanenamdari/mental-health-corpus), Kaggle, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Method: the preprocessing, phrase detection and Word2Vec training pipeline, as well as the t-SNE visualization, are adapted from Pierre Megret's Kaggle notebook [*Gensim Word2Vec Tutorial*](https://www.kaggle.com/pierremegret/gensim-word2vec-tutorial). It was adapted here to a different dataset, with changed parameters, and with additional analysis.
 - Libraries: [gensim](https://radimrehurek.com/gensim/), [spaCy](https://spacy.io/), [scikit-learn](https://scikit-learn.org/), pandas, matplotlib, seaborn
 
 ## License
 
-Code released under the [MIT License](LICENSE).
+Code released under the [MIT License](LICENSE). The dataset is not covered by this license; it remains under CC BY 4.0 (see above).
