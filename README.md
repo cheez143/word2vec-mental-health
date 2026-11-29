@@ -28,7 +28,7 @@ word2vec-mental-health/
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/word2vec-mental-health.git
+git clone https://github.com/cheez143/word2vec-mental-health.git
 cd word2vec-mental-health
 
 python -m venv .venv
