@@ -1,14 +1,36 @@
 # Word2Vec on the Mental Health Corpus
 
-Analysis of semantic relationships between mental-health-related terms (e.g. *depression*, *schizophrenia*, *ADHD*) using Word2Vec embeddings trained on a text corpus of online forum posts. Created as part of the proseminar "Machine Learning" at RWTH Aachen University (2025).
+Exploring how mental-health-related terms (e.g. *depression*, *schizophrenia*, *ADHD*) relate to each other in language, using Word2Vec embeddings trained on ~28,000 online forum texts. The project covers the full pipeline: text preprocessing with spaCy, phrase detection and model training with gensim, similarity analysis, and t-SNE visualizations.
 
-## What it does
+Created as part of a university proseminar on machine learning at RWTH Aachen University (2025).
 
-1. **Preprocessing** (spaCy): lowercasing, removal of non-letter characters, lemmatization, stopword removal, deduplication.
-2. **Phrase detection** (gensim `Phrases`): frequent word pairs are merged into bigrams, e.g. `mental_illness`.
-3. **Training** (gensim `Word2Vec`): 300-dimensional skip-gram-style embeddings (see `src/train_model.py` for all hyperparameters).
-4. **Analysis**: nearest neighbours, cosine similarities, odd-one-out queries.
-5. **Visualization**: PCA + t-SNE plots of a target word, its nearest neighbours and reference words.
+## Example output
+
+t-SNE plots of the embedding space. The target word is shown in red, its nearest neighbours in blue and reference words in green.
+
+| Depression | Schizophrenia | ADHD |
+|:---:|:---:|:---:|
+| ![depression](results/figures/tsne_plot_depression.png) | ![schizophrenia](results/figures/tsne_plot_schizophrenia.png) | ![adhd](results/figures/tsne_plot_adhd.png) |
+
+## Pipeline
+
+1. **Cleaning** (spaCy, `en_core_web_sm`): remove missing values, keep only letters and apostrophes, lowercase, lemmatize, remove stopwords, drop very short texts and duplicates.
+2. **Phrase detection** (gensim `Phrases`): frequent word pairs are merged into one token, e.g. `mental_illness`.
+3. **Training** (gensim `Word2Vec`): 300-dimensional vectors, trained for 30 epochs.
+4. **Analysis**: nearest neighbours, cosine similarities and odd-one-out queries.
+5. **Visualization**: PCA followed by t-SNE for selected words.
+
+| Parameter | Value |
+|---|---|
+| Vector size | 300 |
+| Context window | 5 |
+| Minimum word count | 3 |
+| Negative samples | 15 |
+| Epochs | 30 |
+| Learning rate | 0.03 → 0.0007 |
+| Frequent-word downsampling | off (`sample=0`) |
+| Architecture | CBOW (gensim default) |
+| Phrase min. count | 20 |
 
 ## Project structure
 
@@ -27,12 +49,20 @@ word2vec-mental-health/
 
 ## Setup
 
+Tested with **Python 3.12**. Newer Python versions may fail to install gensim or spaCy because no prebuilt packages exist for them yet.
+
 ```bash
 git clone https://github.com/cheez143/word2vec-mental-health.git
 cd word2vec-mental-health
 
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+# Option A: uv (downloads Python 3.12 automatically)
+uv venv --seed --python 3.12
+source .venv/bin/activate
+
+# Option B: standard venv (requires Python 3.12 to be installed)
+# python3.12 -m venv .venv
+# source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
@@ -43,16 +73,19 @@ The dataset is downloaded automatically via [kagglehub](https://github.com/Kaggl
 
 ```bash
 python src/train_model.py      # cleans the data and trains the model -> models/word2vec_mh.model
-python src/analyze_model.py    # prints similarity results, saves plots -> results/figures/
+python src/analyze_model.py    # prints similarity results and saves plots -> results/figures/
 ```
+
+Training runs on the CPU and takes a few minutes, depending on your machine.
 
 ## Data
 
-This project uses the [Mental Health Corpus](https://www.kaggle.com/datasets/reihanenamdari/mental-health-corpus) by Reihan Enamdari on Kaggle (user-generated texts about anxiety, depression and other mental health topics). The dataset is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). It was modified in this project by cleaning and preprocessing (see `src/train_model.py`): missing values and duplicates removed, lowercasing, lemmatization, stopword removal. **The dataset is not included in this repository**; it is downloaded from Kaggle when you run the training script.
+This project uses the [Mental Health Corpus](https://www.kaggle.com/datasets/reihanenamdari/mental-health-corpus) by Reihan Enamdari on Kaggle (user-generated texts about anxiety, depression and other mental health topics). The dataset is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). It was modified in this project by cleaning and preprocessing (see `src/train_model.py`). **The dataset is not included in this repository**; it is downloaded from Kaggle when you run the training script.
 
 ## Limitations and ethical note
 
-- The corpus consists of texts written by people discussing mental health online. Embeddings reflect the language and biases of this data and of the forum communities it comes from.
+- The corpus consists of texts written by people discussing mental health online. The embeddings reflect the language and biases of this data and of the communities it comes from.
+- Word similarity in the model shows how words are used together, not medical relationships between conditions.
 - This project is for educational and research purposes only. It is **not** a diagnostic tool and must not be used to assess the mental health of individuals.
 
 ## Acknowledgements
