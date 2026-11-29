@@ -60,8 +60,8 @@ uv venv --seed --python 3.12
 source .venv/bin/activate
 
 # Option B: standard venv (requires Python 3.12 to be installed)
-# python3.12 -m venv .venv
-# source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3.12 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
