@@ -96,7 +96,7 @@ This project uses the [Mental Health Corpus](https://www.kaggle.com/datasets/rei
 
 - Dataset: Reihan Enamdari, [*Mental Health Corpus*](https://www.kaggle.com/datasets/reihanenamdari/mental-health-corpus), Kaggle, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Method: the preprocessing, phrase detection and Word2Vec training pipeline, as well as the t-SNE visualization, are adapted from Pierre Megret's Kaggle notebook [*Gensim Word2Vec Tutorial*](https://www.kaggle.com/pierremegret/gensim-word2vec-tutorial). It was adapted here to a different dataset, with changed parameters, and with additional analysis.
-- Libraries: [gensim](https://radimrehurek.com/gensim/), [spaCy](https://spacy.io/), [scikit-learn](https://scikit-learn.org/), pandas, matplotlib, seaborn
+- Libraries: [gensim](https://radimrehurek.com/gensim/), [spaCy](https://spacy.io/), [scikit-learn](https://scikit-learn.org/), [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/), [matplotlib](https://matplotlib.org/), [seaborn](https://seaborn.pydata.org/), [kagglehub](https://github.com/Kaggle/kagglehub)
 
 ## License
 
