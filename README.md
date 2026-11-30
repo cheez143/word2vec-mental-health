@@ -54,7 +54,7 @@ word2vec-mental-health/
 Tested with **Python 3.12** and **gensim 4.4.0**. Newer Python versions may fail to install gensim or spaCy because no prebuilt packages exist for them yet.
 
 ```bash
-git clone https://github.com/<your-username>/word2vec-mental-health.git
+git clone https://github.com/cheez143/word2vec-mental-health.git
 cd word2vec-mental-health
 
 # Option A: uv (downloads Python 3.12 automatically)
