@@ -2,8 +2,6 @@
 
 Exploring how mental-health-related terms (e.g. *depression*, *schizophrenia*, *ADHD*) relate to each other in language, using Word2Vec embeddings trained on ~28,000 online forum texts. The project covers the full pipeline: text preprocessing with spaCy, phrase detection and model training with gensim, similarity analysis, and t-SNE visualizations.
 
-Created as part of a university proseminar on machine learning at RWTH Aachen University (2025).
-
 ## Example output
 
 t-SNE plots of the embedding space. The target word is shown in red, its nearest neighbours in blue and reference words in green. For *depression* the reference words are unrelated everyday words (cat, banana, ...); for *schizophrenia* and *ADHD* they are the neighbours ranked 11–20.
